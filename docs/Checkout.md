@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **Status** | **string** |  | 
 **TransactionRef** | **NullableString** | Always null. Will be removed in a future API version. | 
 **CheckoutUrl** | **string** |  | 
+**RefundUrl** | **string** | The Maytes refund screen for this checkout, for a popup in your own dashboard. Add &#x60;?refund&#x3D;full&#x60; or &#x60;?refund&#x3D;partial&#x60; to open on that step. Your staff sign in to the portal. | 
 **MerchantExpiresAt** | **NullableTime** |  | 
 **CapturedAt** | **NullableTime** |  | 
 **ReturnUrl** | **NullableString** |  | 
@@ -26,7 +27,7 @@ Name | Type | Description | Notes
 
 ### NewCheckout
 
-`func NewCheckout(checkoutUuid string, merchantOrderId NullableString, status string, transactionRef NullableString, checkoutUrl string, merchantExpiresAt NullableTime, capturedAt NullableTime, returnUrl NullableString, cancelUrl NullableString, amount int32, currency string, serviceFee Fee, refundedAmount int32, remainingAmount int32, merchantProcessorFee int32, merchantServiceFee int32, lastRefundAt NullableTime, ) *Checkout`
+`func NewCheckout(checkoutUuid string, merchantOrderId NullableString, status string, transactionRef NullableString, checkoutUrl string, refundUrl string, merchantExpiresAt NullableTime, capturedAt NullableTime, returnUrl NullableString, cancelUrl NullableString, amount int32, currency string, serviceFee Fee, refundedAmount int32, remainingAmount int32, merchantProcessorFee int32, merchantServiceFee int32, lastRefundAt NullableTime, ) *Checkout`
 
 NewCheckout instantiates a new Checkout object
 This constructor will assign default values to properties that have it defined,
@@ -159,6 +160,26 @@ and a boolean to check if the value has been set.
 `func (o *Checkout) SetCheckoutUrl(v string)`
 
 SetCheckoutUrl sets CheckoutUrl field to given value.
+
+
+### GetRefundUrl
+
+`func (o *Checkout) GetRefundUrl() string`
+
+GetRefundUrl returns the RefundUrl field if non-nil, zero value otherwise.
+
+### GetRefundUrlOk
+
+`func (o *Checkout) GetRefundUrlOk() (*string, bool)`
+
+GetRefundUrlOk returns a tuple with the RefundUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRefundUrl
+
+`func (o *Checkout) SetRefundUrl(v string)`
+
+SetRefundUrl sets RefundUrl field to given value.
 
 
 ### GetMerchantExpiresAt

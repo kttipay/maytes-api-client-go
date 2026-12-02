@@ -25,6 +25,8 @@ type CheckoutCreated struct {
 	CheckoutUuid string `json:"checkout_uuid"`
 	Status string `json:"status"`
 	CheckoutUrl string `json:"checkout_url"`
+	// The Maytes refund screen for this checkout, for a popup in your own dashboard. Add `?refund=full` or `?refund=partial` to open on that step. Your staff sign in to the portal.
+	RefundUrl string `json:"refund_url"`
 	ExpiresAt NullableTime `json:"expires_at"`
 }
 
@@ -34,11 +36,12 @@ type _CheckoutCreated CheckoutCreated
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCheckoutCreated(checkoutUuid string, status string, checkoutUrl string, expiresAt NullableTime) *CheckoutCreated {
+func NewCheckoutCreated(checkoutUuid string, status string, checkoutUrl string, refundUrl string, expiresAt NullableTime) *CheckoutCreated {
 	this := CheckoutCreated{}
 	this.CheckoutUuid = checkoutUuid
 	this.Status = status
 	this.CheckoutUrl = checkoutUrl
+	this.RefundUrl = refundUrl
 	this.ExpiresAt = expiresAt
 	return &this
 }
@@ -123,6 +126,30 @@ func (o *CheckoutCreated) SetCheckoutUrl(v string) {
 	o.CheckoutUrl = v
 }
 
+// GetRefundUrl returns the RefundUrl field value
+func (o *CheckoutCreated) GetRefundUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.RefundUrl
+}
+
+// GetRefundUrlOk returns a tuple with the RefundUrl field value
+// and a boolean to check if the value has been set.
+func (o *CheckoutCreated) GetRefundUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.RefundUrl, true
+}
+
+// SetRefundUrl sets field value
+func (o *CheckoutCreated) SetRefundUrl(v string) {
+	o.RefundUrl = v
+}
+
 // GetExpiresAt returns the ExpiresAt field value
 // If the value is explicit nil, the zero value for time.Time will be returned
 func (o *CheckoutCreated) GetExpiresAt() time.Time {
@@ -162,6 +189,7 @@ func (o CheckoutCreated) ToMap() (map[string]interface{}, error) {
 	toSerialize["checkout_uuid"] = o.CheckoutUuid
 	toSerialize["status"] = o.Status
 	toSerialize["checkout_url"] = o.CheckoutUrl
+	toSerialize["refund_url"] = o.RefundUrl
 	toSerialize["expires_at"] = o.ExpiresAt.Get()
 	return toSerialize, nil
 }
@@ -174,6 +202,7 @@ func (o *CheckoutCreated) UnmarshalJSON(data []byte) (err error) {
 		"checkout_uuid",
 		"status",
 		"checkout_url",
+		"refund_url",
 		"expires_at",
 	}
 

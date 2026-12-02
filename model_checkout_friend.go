@@ -22,8 +22,8 @@ var _ MappedNullable = &CheckoutFriend{}
 // CheckoutFriend struct for CheckoutFriend
 type CheckoutFriend struct {
 	Name string `json:"name"`
-	// E.164, e.g. +61412345678
-	Mobile string `json:"mobile"`
+	// Best as E.164, e.g. +61412345678. A national number of your own country is fine. It only pre-fills the customer’s screen, so it is never a reason to refuse the checkout. Leave it out when you only know the name.
+	Mobile NullableString `json:"mobile,omitempty"`
 	Email NullableString `json:"email,omitempty" validate:"regexp=^(?!\\\\.)(?!.*\\\\.\\\\.)([A-Za-z0-9_'+\\\\-\\\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\\\-]*\\\\.)+[A-Za-z]{2,}$"`
 	// This friend’s share in minor units. Give it for every friend or for none.
 	Amount *int32 `json:"amount,omitempty"`
@@ -37,10 +37,9 @@ type _CheckoutFriend CheckoutFriend
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCheckoutFriend(name string, mobile string) *CheckoutFriend {
+func NewCheckoutFriend(name string) *CheckoutFriend {
 	this := CheckoutFriend{}
 	this.Name = name
-	this.Mobile = mobile
 	return &this
 }
 
@@ -76,28 +75,46 @@ func (o *CheckoutFriend) SetName(v string) {
 	o.Name = v
 }
 
-// GetMobile returns the Mobile field value
+// GetMobile returns the Mobile field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CheckoutFriend) GetMobile() string {
-	if o == nil {
+	if o == nil || IsNil(o.Mobile.Get()) {
 		var ret string
 		return ret
 	}
-
-	return o.Mobile
+	return *o.Mobile.Get()
 }
 
-// GetMobileOk returns a tuple with the Mobile field value
+// GetMobileOk returns a tuple with the Mobile field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CheckoutFriend) GetMobileOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Mobile, true
+	return o.Mobile.Get(), o.Mobile.IsSet()
 }
 
-// SetMobile sets field value
+// HasMobile returns a boolean if a field has been set.
+func (o *CheckoutFriend) HasMobile() bool {
+	if o != nil && o.Mobile.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMobile gets a reference to the given NullableString and assigns it to the Mobile field.
 func (o *CheckoutFriend) SetMobile(v string) {
-	o.Mobile = v
+	o.Mobile.Set(&v)
+}
+// SetMobileNil sets the value for Mobile to be an explicit nil
+func (o *CheckoutFriend) SetMobileNil() {
+	o.Mobile.Set(nil)
+}
+
+// UnsetMobile ensures that no value is present for Mobile, not even an explicit nil
+func (o *CheckoutFriend) UnsetMobile() {
+	o.Mobile.Unset()
 }
 
 // GetEmail returns the Email field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -217,7 +234,9 @@ func (o CheckoutFriend) MarshalJSON() ([]byte, error) {
 func (o CheckoutFriend) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
-	toSerialize["mobile"] = o.Mobile
+	if o.Mobile.IsSet() {
+		toSerialize["mobile"] = o.Mobile.Get()
+	}
 	if o.Email.IsSet() {
 		toSerialize["email"] = o.Email.Get()
 	}
@@ -236,7 +255,6 @@ func (o *CheckoutFriend) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"name",
-		"mobile",
 	}
 
 	allProperties := make(map[string]interface{})

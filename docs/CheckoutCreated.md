@@ -7,13 +7,14 @@ Name | Type | Description | Notes
 **CheckoutUuid** | **string** |  | 
 **Status** | **string** |  | 
 **CheckoutUrl** | **string** |  | 
+**RefundUrl** | **string** | The Maytes refund screen for this checkout, for a popup in your own dashboard. Add &#x60;?refund&#x3D;full&#x60; or &#x60;?refund&#x3D;partial&#x60; to open on that step. Your staff sign in to the portal. | 
 **ExpiresAt** | **NullableTime** |  | 
 
 ## Methods
 
 ### NewCheckoutCreated
 
-`func NewCheckoutCreated(checkoutUuid string, status string, checkoutUrl string, expiresAt NullableTime, ) *CheckoutCreated`
+`func NewCheckoutCreated(checkoutUuid string, status string, checkoutUrl string, refundUrl string, expiresAt NullableTime, ) *CheckoutCreated`
 
 NewCheckoutCreated instantiates a new CheckoutCreated object
 This constructor will assign default values to properties that have it defined,
@@ -86,6 +87,26 @@ and a boolean to check if the value has been set.
 `func (o *CheckoutCreated) SetCheckoutUrl(v string)`
 
 SetCheckoutUrl sets CheckoutUrl field to given value.
+
+
+### GetRefundUrl
+
+`func (o *CheckoutCreated) GetRefundUrl() string`
+
+GetRefundUrl returns the RefundUrl field if non-nil, zero value otherwise.
+
+### GetRefundUrlOk
+
+`func (o *CheckoutCreated) GetRefundUrlOk() (*string, bool)`
+
+GetRefundUrlOk returns a tuple with the RefundUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRefundUrl
+
+`func (o *CheckoutCreated) SetRefundUrl(v string)`
+
+SetRefundUrl sets RefundUrl field to given value.
 
 
 ### GetExpiresAt

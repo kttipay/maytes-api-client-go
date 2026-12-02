@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** |  | 
-**Mobile** | **string** | E.164, e.g. +61412345678 | 
+**Mobile** | Pointer to **NullableString** | Best as E.164, e.g. +61412345678. A national number of your own country is fine. It only pre-fills the customer’s screen, so it is never a reason to refuse the checkout. Leave it out when you only know the name. | [optional] 
 **Email** | Pointer to **NullableString** |  | [optional] 
 **Amount** | Pointer to **int32** | This friend’s share in minor units. Give it for every friend or for none. | [optional] 
 **Items** | Pointer to [**[]CheckoutFriendItem**](CheckoutFriendItem.md) | The cart lines this friend pays for (item_assignment only). Give it for every friend or for none. | [optional] 
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 
 ### NewCheckoutFriend
 
-`func NewCheckoutFriend(name string, mobile string, ) *CheckoutFriend`
+`func NewCheckoutFriend(name string, ) *CheckoutFriend`
 
 NewCheckoutFriend instantiates a new CheckoutFriend object
 This constructor will assign default values to properties that have it defined,
@@ -68,7 +68,22 @@ and a boolean to check if the value has been set.
 
 SetMobile sets Mobile field to given value.
 
+### HasMobile
 
+`func (o *CheckoutFriend) HasMobile() bool`
+
+HasMobile returns a boolean if a field has been set.
+
+### SetMobileNil
+
+`func (o *CheckoutFriend) SetMobileNil(b bool)`
+
+ SetMobileNil sets the value for Mobile to be an explicit nil
+
+### UnsetMobile
+`func (o *CheckoutFriend) UnsetMobile()`
+
+UnsetMobile ensures that no value is present for Mobile, not even an explicit nil
 ### GetEmail
 
 `func (o *CheckoutFriend) GetEmail() string`

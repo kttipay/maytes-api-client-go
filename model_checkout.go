@@ -28,6 +28,8 @@ type Checkout struct {
 	// Always null. Will be removed in a future API version.
 	TransactionRef NullableString `json:"transaction_ref"`
 	CheckoutUrl string `json:"checkout_url"`
+	// The Maytes refund screen for this checkout, for a popup in your own dashboard. Add `?refund=full` or `?refund=partial` to open on that step. Your staff sign in to the portal.
+	RefundUrl string `json:"refund_url"`
 	MerchantExpiresAt NullableTime `json:"merchant_expires_at"`
 	CapturedAt NullableTime `json:"captured_at"`
 	ReturnUrl NullableString `json:"return_url"`
@@ -48,13 +50,14 @@ type _Checkout Checkout
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCheckout(checkoutUuid string, merchantOrderId NullableString, status string, transactionRef NullableString, checkoutUrl string, merchantExpiresAt NullableTime, capturedAt NullableTime, returnUrl NullableString, cancelUrl NullableString, amount int32, currency string, serviceFee Fee, refundedAmount int32, remainingAmount int32, merchantProcessorFee int32, merchantServiceFee int32, lastRefundAt NullableTime) *Checkout {
+func NewCheckout(checkoutUuid string, merchantOrderId NullableString, status string, transactionRef NullableString, checkoutUrl string, refundUrl string, merchantExpiresAt NullableTime, capturedAt NullableTime, returnUrl NullableString, cancelUrl NullableString, amount int32, currency string, serviceFee Fee, refundedAmount int32, remainingAmount int32, merchantProcessorFee int32, merchantServiceFee int32, lastRefundAt NullableTime) *Checkout {
 	this := Checkout{}
 	this.CheckoutUuid = checkoutUuid
 	this.MerchantOrderId = merchantOrderId
 	this.Status = status
 	this.TransactionRef = transactionRef
 	this.CheckoutUrl = checkoutUrl
+	this.RefundUrl = refundUrl
 	this.MerchantExpiresAt = merchantExpiresAt
 	this.CapturedAt = capturedAt
 	this.ReturnUrl = returnUrl
@@ -200,6 +203,30 @@ func (o *Checkout) GetCheckoutUrlOk() (*string, bool) {
 // SetCheckoutUrl sets field value
 func (o *Checkout) SetCheckoutUrl(v string) {
 	o.CheckoutUrl = v
+}
+
+// GetRefundUrl returns the RefundUrl field value
+func (o *Checkout) GetRefundUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.RefundUrl
+}
+
+// GetRefundUrlOk returns a tuple with the RefundUrl field value
+// and a boolean to check if the value has been set.
+func (o *Checkout) GetRefundUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.RefundUrl, true
+}
+
+// SetRefundUrl sets field value
+func (o *Checkout) SetRefundUrl(v string) {
+	o.RefundUrl = v
 }
 
 // GetMerchantExpiresAt returns the MerchantExpiresAt field value
@@ -515,6 +542,7 @@ func (o Checkout) ToMap() (map[string]interface{}, error) {
 	toSerialize["status"] = o.Status
 	toSerialize["transaction_ref"] = o.TransactionRef.Get()
 	toSerialize["checkout_url"] = o.CheckoutUrl
+	toSerialize["refund_url"] = o.RefundUrl
 	toSerialize["merchant_expires_at"] = o.MerchantExpiresAt.Get()
 	toSerialize["captured_at"] = o.CapturedAt.Get()
 	toSerialize["return_url"] = o.ReturnUrl.Get()
@@ -540,6 +568,7 @@ func (o *Checkout) UnmarshalJSON(data []byte) (err error) {
 		"status",
 		"transaction_ref",
 		"checkout_url",
+		"refund_url",
 		"merchant_expires_at",
 		"captured_at",
 		"return_url",
