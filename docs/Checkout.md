@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **CancelUrl** | **NullableString** |  | 
 **Amount** | **int32** |  | 
 **Currency** | **string** |  | 
+**Site** | [**NullableCheckoutSite**](CheckoutSite.md) | The site this checkout is for, or null when it names none. | 
 **ServiceFee** | [**Fee**](Fee.md) |  | 
 **RefundedAmount** | **int32** |  | 
 **RemainingAmount** | **int32** |  | 
@@ -27,7 +28,7 @@ Name | Type | Description | Notes
 
 ### NewCheckout
 
-`func NewCheckout(checkoutUuid string, merchantOrderId NullableString, status string, transactionRef NullableString, checkoutUrl string, refundUrl string, merchantExpiresAt NullableTime, capturedAt NullableTime, returnUrl NullableString, cancelUrl NullableString, amount int32, currency string, serviceFee Fee, refundedAmount int32, remainingAmount int32, merchantProcessorFee int32, merchantServiceFee int32, lastRefundAt NullableTime, ) *Checkout`
+`func NewCheckout(checkoutUuid string, merchantOrderId NullableString, status string, transactionRef NullableString, checkoutUrl string, refundUrl string, merchantExpiresAt NullableTime, capturedAt NullableTime, returnUrl NullableString, cancelUrl NullableString, amount int32, currency string, site NullableCheckoutSite, serviceFee Fee, refundedAmount int32, remainingAmount int32, merchantProcessorFee int32, merchantServiceFee int32, lastRefundAt NullableTime, ) *Checkout`
 
 NewCheckout instantiates a new Checkout object
 This constructor will assign default values to properties that have it defined,
@@ -342,6 +343,36 @@ and a boolean to check if the value has been set.
 SetCurrency sets Currency field to given value.
 
 
+### GetSite
+
+`func (o *Checkout) GetSite() CheckoutSite`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *Checkout) GetSiteOk() (*CheckoutSite, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *Checkout) SetSite(v CheckoutSite)`
+
+SetSite sets Site field to given value.
+
+
+### SetSiteNil
+
+`func (o *Checkout) SetSiteNil(b bool)`
+
+ SetSiteNil sets the value for Site to be an explicit nil
+
+### UnsetSite
+`func (o *Checkout) UnsetSite()`
+
+UnsetSite ensures that no value is present for Site, not even an explicit nil
 ### GetServiceFee
 
 `func (o *Checkout) GetServiceFee() Fee`

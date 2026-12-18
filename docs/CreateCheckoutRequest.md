@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **CustomerData** | Pointer to [**NullableCustomerData**](CustomerData.md) |  | [optional] 
 **Metadata** | Pointer to **map[string]interface{}** |  | [optional] 
 **AllocationModel** | Pointer to **NullableString** |  | [optional] 
+**SiteReference** | Pointer to **NullableString** | Your own reference of the site this checkout is for, when you sell for several sites. Get checkout returns that site. Sites must be turned on for your account. | [optional] 
 **Friends** | Pointer to [**NullableCheckoutFriends**](CheckoutFriends.md) | Who the customer is expected to split with. Pre-fills their share and allocation screens; the customer can still change it. Personal data — send it only when you hold it. | [optional] 
 
 ## Methods
@@ -454,6 +455,41 @@ HasAllocationModel returns a boolean if a field has been set.
 `func (o *CreateCheckoutRequest) UnsetAllocationModel()`
 
 UnsetAllocationModel ensures that no value is present for AllocationModel, not even an explicit nil
+### GetSiteReference
+
+`func (o *CreateCheckoutRequest) GetSiteReference() string`
+
+GetSiteReference returns the SiteReference field if non-nil, zero value otherwise.
+
+### GetSiteReferenceOk
+
+`func (o *CreateCheckoutRequest) GetSiteReferenceOk() (*string, bool)`
+
+GetSiteReferenceOk returns a tuple with the SiteReference field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSiteReference
+
+`func (o *CreateCheckoutRequest) SetSiteReference(v string)`
+
+SetSiteReference sets SiteReference field to given value.
+
+### HasSiteReference
+
+`func (o *CreateCheckoutRequest) HasSiteReference() bool`
+
+HasSiteReference returns a boolean if a field has been set.
+
+### SetSiteReferenceNil
+
+`func (o *CreateCheckoutRequest) SetSiteReferenceNil(b bool)`
+
+ SetSiteReferenceNil sets the value for SiteReference to be an explicit nil
+
+### UnsetSiteReference
+`func (o *CreateCheckoutRequest) UnsetSiteReference()`
+
+UnsetSiteReference ensures that no value is present for SiteReference, not even an explicit nil
 ### GetFriends
 
 `func (o *CreateCheckoutRequest) GetFriends() CheckoutFriends`

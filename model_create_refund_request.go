@@ -23,7 +23,7 @@ var _ MappedNullable = &CreateRefundRequest{}
 type CreateRefundRequest struct {
 	// Free-text reason; forwarded to Stripe as refund metadata.
 	Reason *string `json:"reason,omitempty"`
-	// Idempotency key scoped to the merchant. Repeating the same value returns the existing refund.
+	// Your own tag for this refund, sent back in the refund webhooks. Not an idempotency key.
 	MerchantRefundRef string `json:"merchant_refund_ref"`
 }
 

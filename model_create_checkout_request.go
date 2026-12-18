@@ -36,6 +36,8 @@ type CreateCheckoutRequest struct {
 	CustomerData NullableCustomerData `json:"customer_data,omitempty"`
 	Metadata map[string]interface{} `json:"metadata,omitempty"`
 	AllocationModel NullableString `json:"allocation_model,omitempty"`
+	// Your own reference of the site this checkout is for, when you sell for several sites. Get checkout returns that site. Sites must be turned on for your account.
+	SiteReference NullableString `json:"site_reference,omitempty"`
 	// Who the customer is expected to split with. Pre-fills their share and allocation screens; the customer can still change it. Personal data — send it only when you hold it.
 	Friends NullableCheckoutFriends `json:"friends,omitempty"`
 }
@@ -535,6 +537,48 @@ func (o *CreateCheckoutRequest) UnsetAllocationModel() {
 	o.AllocationModel.Unset()
 }
 
+// GetSiteReference returns the SiteReference field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateCheckoutRequest) GetSiteReference() string {
+	if o == nil || IsNil(o.SiteReference.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.SiteReference.Get()
+}
+
+// GetSiteReferenceOk returns a tuple with the SiteReference field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateCheckoutRequest) GetSiteReferenceOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SiteReference.Get(), o.SiteReference.IsSet()
+}
+
+// HasSiteReference returns a boolean if a field has been set.
+func (o *CreateCheckoutRequest) HasSiteReference() bool {
+	if o != nil && o.SiteReference.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSiteReference gets a reference to the given NullableString and assigns it to the SiteReference field.
+func (o *CreateCheckoutRequest) SetSiteReference(v string) {
+	o.SiteReference.Set(&v)
+}
+// SetSiteReferenceNil sets the value for SiteReference to be an explicit nil
+func (o *CreateCheckoutRequest) SetSiteReferenceNil() {
+	o.SiteReference.Set(nil)
+}
+
+// UnsetSiteReference ensures that no value is present for SiteReference, not even an explicit nil
+func (o *CreateCheckoutRequest) UnsetSiteReference() {
+	o.SiteReference.Unset()
+}
+
 // GetFriends returns the Friends field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateCheckoutRequest) GetFriends() CheckoutFriends {
 	if o == nil || IsNil(o.Friends.Get()) {
@@ -618,6 +662,9 @@ func (o CreateCheckoutRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if o.AllocationModel.IsSet() {
 		toSerialize["allocation_model"] = o.AllocationModel.Get()
+	}
+	if o.SiteReference.IsSet() {
+		toSerialize["site_reference"] = o.SiteReference.Get()
 	}
 	if o.Friends.IsSet() {
 		toSerialize["friends"] = o.Friends.Get()
