@@ -36,7 +36,7 @@ type CreateCheckoutRequest struct {
 	CustomerData NullableCustomerData `json:"customer_data,omitempty"`
 	Metadata map[string]interface{} `json:"metadata,omitempty"`
 	AllocationModel NullableString `json:"allocation_model,omitempty"`
-	// Your own reference of the site this checkout is for, when you sell for several sites. Get checkout returns that site. Sites must be turned on for your account.
+	// Your own reference of the site this checkout is for, when you sell for several sites, exactly as set up with Maytes (case-sensitive). Get checkout returns that site. Sites must be turned on for your account.
 	SiteReference NullableString `json:"site_reference,omitempty"`
 	// Who the customer is expected to split with. Pre-fills their share and allocation screens; the customer can still change it. Personal data — send it only when you hold it.
 	Friends NullableCheckoutFriends `json:"friends,omitempty"`
