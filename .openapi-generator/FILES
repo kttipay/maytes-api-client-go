@@ -11,6 +11,7 @@ docs/CancelCheckoutRequest.md
 docs/CancelCheckoutResponse.md
 docs/CaptureCheckout409Response.md
 docs/CaptureCheckout422Response.md
+docs/CaptureCheckout503Response.md
 docs/CaptureCheckoutRequest.md
 docs/CaptureCheckoutResponse.md
 docs/Checkout.md
@@ -82,6 +83,7 @@ model_cancel_checkout_request.go
 model_cancel_checkout_response.go
 model_capture_checkout_409_response.go
 model_capture_checkout_422_response.go
+model_capture_checkout_503_response.go
 model_capture_checkout_request.go
 model_capture_checkout_response.go
 model_checkout.go
